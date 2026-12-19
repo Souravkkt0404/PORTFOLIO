@@ -13,71 +13,71 @@ const Resume = () => {
   return (
     <section
       id="resume"
-      className="w-full py-4 sm:py-10 mb-10 sm:mb-20 border-transparent border-b-[1px] sm:border-b-0 border-b-white"
+      className="section-wrap section-rule w-full border-b"
     >
-      <div className="flex justify-center items-center text-center">
-        <Title title="" des="My Resume" />
-      </div>
+      <Title title="THE JOURNEY SO FAR" des="Experience & education" />
+      <p className="section-copy -mt-8 mb-10 max-w-2xl">
+        A snapshot of the teams, technologies, and learning that have shaped
+        my work.
+      </p>
       <div>
-        <ul className="w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
-          {" "}
-          <li className="resumeLi">
+        <ul className="resume-tabs w-full grid grid-cols-1 sm:grid-cols-3" role="tablist" aria-label="Resume sections">
+          <li>
             <button
+              type="button"
+              role="tab"
+              aria-selected={skillData}
               onClick={() => {
                 setEducationData(false);
                 setSkillData(true);
                 setExperienceData(false);
                 setAchievementData(false);
               }}
-              className={`w-full py-2 border-transparent${
-                skillData
-                  ? "border-designColor rounded-lg"
-                  : "border-transparent"
-              }`}
+              className={`resumeLi ${skillData ? "resume-tab-active" : ""}`}
             >
               Professional Skills
             </button>
           </li>
-          <li className="resumeLi">
+          <li>
             <button
+              type="button"
+              role="tab"
+              aria-selected={experienceData}
               onClick={() => {
                 setEducationData(false);
                 setSkillData(false);
                 setExperienceData(true);
                 setAchievementData(false);
               }}
-              className={`w-full py-2 border-transparent${
-                experienceData
-                  ? "border-designColor rounded-lg"
-                  : "border-transparent"
-              }`}
+              className={`resumeLi ${experienceData ? "resume-tab-active" : ""}`}
             >
               Experience
             </button>
           </li>
-          <li className="resumeLi">
+          <li>
             <button
+              type="button"
+              role="tab"
+              aria-selected={educationData}
               onClick={() => {
                 setEducationData(true);
                 setSkillData(false);
                 setExperienceData(false);
                 setAchievementData(false);
               }}
-              className={`w-full py-2 border-transparent ${
-                educationData
-                  ? "border-designColor rounded-lg"
-                  : "border-transparent"
-              }`}
+              className={`resumeLi ${educationData ? "resume-tab-active" : ""}`}
             >
               Education
             </button>
           </li>
         </ul>
       </div>
-      {skillData && <Skills />}
-      {experienceData && <Experience />}
-      {educationData && <Education />}
-      {achievementData && <Achievement />}
+      <div role="tabpanel">
+        {skillData && <Skills />}
+        {experienceData && <Experience />}
+        {educationData && <Education />}
+        {achievementData && <Achievement />}
+      </div>
     </section>
   );
 };

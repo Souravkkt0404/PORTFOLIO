@@ -7,14 +7,14 @@ const Experience = () => {
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1, transition: { duration: 0.5 } }}
-      className="py-12 font-titleFont flex flex-col gap-20 md:flex-row"
+      className="py-8 font-titleFont flex flex-col gap-12"
     >
       <div>
         <div className="flex flex-col gap-4">
           <p className="text-sm text-designColor tracking-[4px]">2023 - 2026</p>
           <h2 className="text-4xl font-bold">Job Experience</h2>
         </div>
-        <div className="mt-14 w-full h-[1000px] border-l-[6px] border-l-black border-opacity-30 flex flex-col gap-10">
+        <div className="mt-8 w-full flex flex-col gap-6">
           <ResumeCard
             title="Associate Technical Consultant"
             subTitle="Infosys (May,2025 - Present) [ 1 year ]"

@@ -1,19 +1,16 @@
 import React from "react";
 import { useTypewriter, Cursor } from "react-simple-typewriter";
 import Media from "./Media";
+import { Link } from "react-scroll";
+import { FaArrowRight, FaDownload } from "react-icons/fa";
+import { PERSONAL_INFO } from "../../utils/constants";
 
 const LeftBanner = () => {
   const [text] = useTypewriter({
     words: [
-      "Professional Coder.",
-      "Full Stack Developer.",
-      "UI Developer",
-      "React Developer",
-      "Frontend Developer",
-      "Youtube Vlogger",
-      "Next Js Developer",
-      "Content Creator",
-      "Video Editor",
+      "frontend experiences.",
+      "thoughtful interfaces.",
+      "products people love.",
     ],
     loop: true,
     typeSpeed: 20,
@@ -21,30 +18,52 @@ const LeftBanner = () => {
     delaySpeed: 2000,
   });
   return (
-    <div className="w-full lgl:w-1/2 flex flex-col gap-20">
+    <div className="hero-copy w-full lgl:w-[58%] flex flex-col">
       <div className="flex flex-col gap-5">
-        <h4 className=" text-lg font-normal">Hello there, Friends 👀🙋‍♂️ </h4>
-        <h1 className="text-6xl font-bold text-white">
-          Hi, I'm <span className="text-designColor capitalize">Sourav</span>
+        <p className="hero-kicker">
+          {PERSONAL_INFO.role} · {PERSONAL_INFO.location}
+        </p>
+        <h1 className="hero-heading">
+          Hi, I&apos;m <span>{PERSONAL_INFO.name.split(" ")[0]}.</span>
         </h1>
-        <h2 className="text-4xl font-bold text-white w-full h-20 xl:h-12">
-          a <span>{text}</span>
+        <h2 className="hero-role">
+          I build <span className="text-designColor">{text}</span>
           <Cursor
-            cursorBlinking="false"
+            cursorBlinking={false}
             cursorStyle="|"
-            cursorColor="#ff014f"
+            cursorColor="#a78bfa"
           />
         </h2>
-        <p className="t,ext-base font-bodyFont leading-6 tracking-wide">
-          I am Passionate front-end developer and technology enthusiast with a
-          strong foundation in web development and a keen eye for detail. I
-          specialize in crafting innovative, high-performance web solutions that
-          blend cutting-edge technology with seamless user experiences.
+        <p className="hero-description">
+          Frontend-focused engineer with 4+ years of experience turning complex
+          ideas into polished, accessible web products. I care about the details,
+          the performance, and the people using what I build.
         </p>
+        <div className="hero-actions mt-2">
+          <Link
+            to="projects"
+            smooth={true}
+            offset={-70}
+            duration={500}
+            className="primary-button cursor-pointer"
+          >
+            Explore my work <FaArrowRight className="text-xs" />
+          </Link>
+          <a
+            href={PERSONAL_INFO.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="secondary-button"
+          >
+            View resume <FaDownload className="text-xs" />
+          </a>
+        </div>
       </div>
-      {/* Media */}
-      <div>
+      <div className="hero-socials">
         <Media />
+      </div>
+      <div className="hero-tech" aria-label="Technologies">
+        <span>React</span><span>JavaScript</span><span>ServiceNow</span><span>UI engineering</span>
       </div>
     </div>
   );

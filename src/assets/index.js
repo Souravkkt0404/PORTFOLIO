@@ -8,6 +8,7 @@ import TravelData from "./images/projects/travelData.png";
 import projectFour from "./images/projects/projectFour.png";
 import projectFive from "./images/projects/projectFive.png";
 import projectSix from "./images/projects/projectSix.png";
+import SD_RO from "./images/projects/SD_RO.png";
 import projectExtra from "./images/projects/projectExtra.png";
 import testimonialOne from "./images/testmonial/testimonialOne.jpg";
 import testimonialTwo from "./images/testmonial/testimonialTwo.jpeg";
@@ -24,6 +25,7 @@ export {
   projectFour,
   projectFive,
   projectSix,
+  SD_RO,
   DoctorAppointmentImg,
   TravelData,
   projectExtra,

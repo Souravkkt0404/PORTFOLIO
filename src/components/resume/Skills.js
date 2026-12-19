@@ -44,21 +44,25 @@ const Skills = () => {
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1, transition: { duration: 0.6 } }}
-      className="w-full flex flex-col gap-8"
+      className="w-full flex flex-col gap-5"
     >
-      <div className="py-8 font-titleFont flex flex-col gap-3">
-        <div className="flex items-center gap-3 text-sm uppercase tracking-[0.36em] text-designColor">
+      <div className="py-5 font-titleFont flex flex-col gap-3">
+        <div className="eyebrow flex items-center gap-3">
           <span className="h-[1px] w-16 bg-designColor inline-block" />
-          Tech Stack
+          Tools of the trade
         </div>
-        <h2 className="text-3xl md:text-4xl font-bold">Professional Skills</h2>
+        <h2 className="section-heading text-3xl md:text-4xl">Technologies I work with</h2>
+        <p className="section-copy max-w-2xl">
+          A broad toolkit across frontend, platform development, APIs, and
+          delivery.
+        </p>
       </div>
 
       {/* Carousel with Navigation Arrows */}
       <div className="relative group">
         <div
           ref={scrollContainerRef}
-          className="flex gap-6 overflow-x-auto pb-4 pt-2 scroll-smooth scrollbar-hide"
+          className="flex gap-4 overflow-x-auto pb-4 pt-2 scroll-smooth scrollbar-hide"
           style={{ scrollBehavior: "smooth", WebkitOverflowScrolling: "touch" }}
         >
           {allSkills?.map((skill, index) => (

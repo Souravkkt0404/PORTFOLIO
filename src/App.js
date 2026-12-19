@@ -9,8 +9,8 @@ import Resume from "./components/resume/Resume";
 
 function App() {
   return (
-    <div className="w-full h-auto bg-bodyColor text-lightText">
-      <div className="max-w-screen-2xl mx-auto">
+    <div className="site-shell w-full min-h-screen bg-bodyColor text-lightText">
+      <div className="site-content max-w-screen-2xl mx-auto">
         <Navbar />
         <Banner />
         <Features />
