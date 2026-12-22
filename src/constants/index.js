@@ -28,6 +28,7 @@ import {
   SiJira,
 } from "react-icons/si";
 import { AiOutlineApi } from "react-icons/ai";
+import { PERSONAL_INFO } from "../utils/constants";
 
 export const navLinksData = [
   { _id: 1001, title: "Home", link: "home" },
@@ -39,22 +40,22 @@ export const navLinksData = [
 
 export const mediaLinks = [
   {
-    href: "https://github.com/souravkkt0404",
+    href: PERSONAL_INFO.githubUrl,
     icon: <SiGithub />,
     title: "GitHub",
   },
   {
-    href: "mailto:schatterjee.0404@gmail.com",
+    href: `mailto:${PERSONAL_INFO.email}`,
     icon: <SiGmail />,
     title: "Gmail",
   },
   {
-    href: "https://www.linkedin.com/in/sourav--chatterjee/",
+    href: PERSONAL_INFO.linkedinUrl,
     icon: <FaLinkedinIn />,
     title: "LinkedIn",
   },
   {
-    href: "https://drive.google.com/file/d/1tDWPTjETXoLTKUPwfjrTh0hnESZ7TO3V/view?usp=sharing",
+    href: PERSONAL_INFO.resumeUrl,
     icon: <FaFilePdf />,
     title: "My Resume in Docs",
   },

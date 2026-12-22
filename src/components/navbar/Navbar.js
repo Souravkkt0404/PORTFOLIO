@@ -4,6 +4,7 @@ import { FiMenu } from "react-icons/fi";
 import { MdClose } from "react-icons/md";
 import { logo } from "../../assets/";
 import { mediaLinks, navLinksData } from "../../constants";
+import { PERSONAL_INFO } from "../../utils/constants";
 
 const Navbar = () => {
   const [showMenu, setShowMenu] = useState(false);
@@ -20,19 +21,19 @@ const Navbar = () => {
   }, [showMenu]);
 
   return (
-    <div className="w-full h-24 sticky top-0 z-50 bg-bodyColor mx-auto flex justify-between items-center font-titleFont border-b-[1px] border-b-gray-600 sm:-z-999">
-      <div>
+    <div className="navbar w-full sticky top-0 z-50 mx-auto flex justify-between items-center font-titleFont">
+      <a href="#home" aria-label={`${PERSONAL_INFO.name} home`}>
         <img
+          className="navbar-logo"
           src={logo}
-          alt="logo"
-          style={{ width: "24%", marginLeft: "5px" }}
+          alt={PERSONAL_INFO.name}
         />
-      </div>
-      <div>
-        <ul className="hidden mdl:inline-flex items-center gap-6 lg:gap-10">
+      </a>
+      <div className="flex items-center gap-7">
+        <ul className="hidden mdl:inline-flex items-center gap-6 lg:gap-8">
           {navLinksData?.map(({ _id, title, link }) => (
             <li
-              className="text-base text-white font-semibold tracking-wide cursor-pointer hover:text-designColor duration-300"
+              className="nav-link cursor-pointer"
               key={_id}
             >
               <Link
@@ -48,23 +49,27 @@ const Navbar = () => {
             </li>
           ))}
         </ul>
+        <Link
+          to="contact"
+          smooth={true}
+          offset={-70}
+          duration={500}
+          className="primary-button hidden mdl:inline-flex min-h-10 px-4 py-2 text-xs cursor-pointer"
+        >
+          Let&apos;s talk
+        </Link>
         <button
           onClick={() => setShowMenu(!showMenu)}
-          className="text-xl mdl:hidden bg-black w-10 h-10 inline-flex items-center justify-center rounded-full text-designColor cursor-pointer"
-          aria-label="open menu"
+          className="mobile-menu text-xl mdl:hidden w-10 h-10 inline-flex items-center justify-center rounded-xl text-designColor cursor-pointer"
+          aria-label={showMenu ? "Close menu" : "Open menu"}
+          aria-expanded={showMenu}
         >
-          <FiMenu />
+          {showMenu ? <MdClose /> : <FiMenu />}
         </button>
         {showMenu && (
-          <div className="w-[80%] h-screen absolute top-0 left-0 bg-gray-900 p-4 overflow-y-auto">
+          <div className="mobile-menu w-[min(86vw,360px)] h-screen fixed top-0 left-0 p-6 overflow-y-auto shadow-2xl">
             <div className="flex flex-col gap-8 py-2 relative">
-              <div>
-                <img
-                  className="w-32 rounded-full shadow-shadowOne"
-                  src={logo}
-                  alt="logo"
-                />
-              </div>
+              <img className="navbar-logo" src={logo} alt={PERSONAL_INFO.name} />
               <ul className="flex flex-col gap-4">
                 {navLinksData?.map((item) => (
                   <li
@@ -79,6 +84,7 @@ const Navbar = () => {
                       smooth={true}
                       offset={-70}
                       duration={500}
+                      className="nav-link"
                     >
                       {item.title}
                     </Link>
@@ -87,7 +93,7 @@ const Navbar = () => {
               </ul>
               <div className="flex flex-col gap-4">
                 <h2 className="text-base uppercase font-titleFont mb-4">
-                  Find me in
+                  Find me online
                 </h2>
                 <div className="flex gap-4">
                   {mediaLinks?.map(({ href, icon, title, id }) => (
@@ -106,7 +112,7 @@ const Navbar = () => {
               </div>
               <button
                 onClick={() => setShowMenu(false)}
-                className="absolute top-4 right-4 text-gray-400 hover:text-designColor duration-300 text-2xl cursor-pointer"
+                className="absolute top-0 right-0 text-gray-400 hover:text-designColor duration-300 text-2xl cursor-pointer"
                 aria-label="Close menu"
               >
                 <MdClose />

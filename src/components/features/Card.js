@@ -1,35 +1,27 @@
 import React from "react";
-import { BiArrowToTop } from "react-icons/bi";
+import { FiArrowUpRight } from "react-icons/fi";
 
 const Card = ({ item: { title, des, icon } }) => {
   return (
-    <div className="w-full px-6 h-80 py-8 rounded-lg shadow-shadowOne flex items-center bg-gradient-to-r from-bodyColor to-[#202327] group hover:bg-gradient-to-b hover:from-black hover:to-[#1e2024] transition-colors duration-100 group">
-      <div className="h-72 overflow-y-hidden">
-        <div className="flex h-full flex-col gap-10 translate-y-16 group-hover:translate-y-0 transition-transform duration-500">
-          <div className="w-10 h-8 flex flex-col justify-between">
+    <article className="feature-card w-full p-7 md:p-8 flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1">
+      <div>
+        <div className="flex items-start justify-between">
+          <div className="feature-card-icon text-4xl">
             {icon ? (
-              <span className="text-5xl text-designColor">{icon}</span>
+              <span>{icon}</span>
             ) : (
-              <>
-                <span className="w-full h-[2px] rounded-lg bg-designColor inline-flex"></span>
-                <span className="w-full h-[2px] rounded-lg bg-designColor inline-flex"></span>
-                <span className="w-full h-[2px] rounded-lg bg-designColor inline-flex"></span>
-                <span className="w-full h-[2px] rounded-lg bg-designColor inline-flex"></span>
-              </>
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-designColor/20 bg-designColor/10 text-sm font-bold">01</span>
             )}
           </div>
-          <div className="flex flex-col gap-6">
-            <h2 className="text-xl md:text-2xl font-titleFont font-bold text-gray-300">
-              {title}
-            </h2>
-            <p className="base">{des}</p>
-            <span className="flex justify-center text-2xl text-designColor">
-              <BiArrowToTop />
-            </span>
-          </div>
+          <FiArrowUpRight className="text-xl text-gray-600 transition-colors group-hover:text-designColor" />
         </div>
+        <h2 className="mt-8 text-xl md:text-2xl font-titleFont font-bold text-gray-100">
+          {title}
+        </h2>
+        <p className="mt-3 text-sm leading-7 text-gray-400">{des}</p>
       </div>
-    </div>
+      <span className="mt-7 h-px w-12 bg-gradient-to-r from-designColor to-blue-400 transition-all group-hover:w-20" />
+    </article>
   );
 };
 

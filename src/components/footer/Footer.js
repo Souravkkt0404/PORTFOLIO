@@ -1,12 +1,13 @@
 import React from "react";
 import { logo } from "../../assets/index";
 import { footerSections, mediaLinks } from "../../constants";
+import { PERSONAL_INFO } from "../../utils/constants";
 
 const Footer = () => {
   return (
-    <div className="w-full py-1 lgl:pt-20 h-auto border-b-[1px] border-b-white grid grid-cols-1 md:grid-cols-2 lgl:grid-cols-3 gap-8">
+    <div className="footer-area w-full py-10 lgl:pt-14 h-auto border-b-[1px] grid grid-cols-1 md:grid-cols-2 lgl:grid-cols-3 gap-8">
       <div className="w-full h-full flex flex-col gap-6 items-center">
-        <img className="w-32" src={logo} alt="logo" />
+        <img className="w-32" src={logo} alt={PERSONAL_INFO.name} />
         <div className="flex gap-4">
           {mediaLinks?.map((link) => (
             <span key={link?.href} className="bannerIcon">
@@ -37,6 +38,9 @@ const Footer = () => {
                 </a>
               </li>
             ))}
+            <p className="md:col-span-2 lgl:col-span-3 pt-5 text-xs text-gray-500">
+              © {new Date().getFullYear()} {PERSONAL_INFO.name}. Designed and built with care.
+            </p>
           </ul>
         </div>
       ))}
