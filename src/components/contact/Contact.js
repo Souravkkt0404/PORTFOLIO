@@ -3,6 +3,7 @@ import { toast } from "react-toastify";
 import Title from "../layouts/Title";
 import ContactLeft from "./ContactLeft";
 import { trackPointer } from "../../utils/spotlight";
+import { PERSONAL_INFO } from "../../utils/constants";
 
 const Contact = () => {
   const [username, setUsername] = useState("");
@@ -11,46 +12,37 @@ const Contact = () => {
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [errMsg, setErrMsg] = useState("");
-  const [successMsg, setSuccessMsg] = useState("");
-
-  const emailValidation = (email) => {
-    const emailRegex = /^\w+([-]?\w+)*@\w+([-]?\w+)*(\.\w{2,3})+$/;
-    return emailRegex.exec(email) !== null;
-  };
+  const [draftHref, setDraftHref] = useState("");
 
   const handleSend = (e) => {
     e.preventDefault();
-    if (username === "") {
-      setErrMsg("Username is required!");
-      toast.error("Username is required!");
-    } else if (phoneNumber === "") {
-      toast.error("Phone number is required!");
-    } else if (email === "") {
-      setErrMsg("Please give your Email!");
-      toast.error("Please give your Email!");
-    } else if (!emailValidation(email)) {
-      setErrMsg("Give a valid Email!");
-      toast.error("Give a valid Email!");
-    } else if (subject === "") {
-      setErrMsg("Please give your Subject!");
-      toast.error("Please give your Subject!");
-    } else if (message === "") {
-      setErrMsg("Message is required!");
-      toast.error("Message is required!");
-    } else {
-      setSuccessMsg(
-        `Thank you dear ${username}, Your Messages has been sent Successfully!`
-      );
-      setErrMsg("");
-      setUsername("");
-      setPhoneNumber("");
-      setEmail("");
-      setSubject("");
-      setMessage("");
-      toast.success(
-        `Thank you dear ${username}, Your Messages has been sent Successfully!`
-      );
+    setDraftHref("");
+    const validationError = !username.trim()
+      ? "Your name is required."
+      : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
+      ? "Enter a valid email address."
+      : !subject.trim()
+      ? "Subject is required."
+      : !message.trim()
+      ? "Message is required."
+      : "";
+
+    setErrMsg(validationError);
+    if (validationError) {
+      toast.error(validationError);
+      return;
     }
+
+    const body = [
+      `Name: ${username.trim()}`,
+      `Reply email: ${email.trim()}`,
+      ...(phoneNumber.trim() ? [`Phone: ${phoneNumber.trim()}`] : []),
+      "",
+      message.trim(),
+    ].join("\r\n");
+    setDraftHref(
+      `mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(subject.trim())}&body=${encodeURIComponent(body)}`
+    );
   };
 
   return (
@@ -67,7 +59,23 @@ const Contact = () => {
             className="contact-panel glass spotlight p-5 md:p-8"
             onMouseMove={trackPointer}
           >
-            <form className="relative z-10 w-full flex flex-col gap-5">
+            <form
+              className="relative z-10 w-full flex flex-col gap-5"
+              onSubmit={handleSend}
+              onChange={() => {
+                setDraftHref("");
+                setErrMsg("");
+              }}
+            >
+              <p className="text-sm leading-7 text-muted">
+                Prepare an email draft, then open your email app to send it.
+                This website does not send messages directly. If no email app
+                opens, email{" "}
+                <a className="text-designColor underline" href={`mailto:${PERSONAL_INFO.email}`}>
+                  {PERSONAL_INFO.email}
+                </a>{" "}
+                using your preferred email service.
+              </p>
               <div className="w-full flex flex-col lgl:flex-row gap-5">
                 <div className="w-full lgl:w-1/2 flex flex-col gap-4">
                   <label htmlFor="contact-name" className="text-xs text-muted uppercase tracking-[0.14em]">
@@ -77,26 +85,21 @@ const Contact = () => {
                     id="contact-name"
                     onChange={(e) => setUsername(e.target.value)}
                     value={username}
-                    className={`${
-                      errMsg === "Username is required!" &&
-                      "outline-designColor"
-                    } contactInput`}
+                    className="contactInput"
                     type="text"
                     autoComplete="name"
+                    required
                   />
                 </div>
                 <div className="w-full lgl:w-1/2 flex flex-col gap-4">
                   <label htmlFor="contact-phone" className="text-xs text-muted uppercase tracking-[0.14em]">
-                    Phone Number
+                    Phone number (optional)
                   </label>
                   <input
                     id="contact-phone"
                     onChange={(e) => setPhoneNumber(e.target.value)}
                     value={phoneNumber}
-                    className={`${
-                      errMsg === "Phone number is required!" &&
-                      "outline-designColor"
-                    } contactInput`}
+                    className="contactInput"
                     type="tel"
                     autoComplete="tel"
                   />
@@ -110,12 +113,10 @@ const Contact = () => {
                   id="contact-email"
                   onChange={(e) => setEmail(e.target.value)}
                   value={email}
-                  className={`${
-                    errMsg === "Please give your Email!" &&
-                    "outline-designColor"
-                  } contactInput`}
+                  className="contactInput"
                   type="email"
                   autoComplete="email"
+                  required
                 />
               </div>
               <div className="flex flex-col gap-4">
@@ -126,11 +127,9 @@ const Contact = () => {
                   id="contact-subject"
                   onChange={(e) => setSubject(e.target.value)}
                   value={subject}
-                  className={`${
-                    errMsg === "Please give your Subject!" &&
-                    "outline-designColor"
-                  } contactInput`}
+                  className="contactInput"
                   type="text"
+                  required
                 />
               </div>
               <div className="flex flex-col gap-4">
@@ -141,20 +140,18 @@ const Contact = () => {
                   id="contact-message"
                   onChange={(e) => setMessage(e.target.value)}
                   value={message}
-                  className={`${
-                    errMsg === "Message is required!" && "outline-designColor"
-                  } contactTextArea`}
+                  className="contactTextArea"
                   cols="30"
                   rows="8"
+                  required
                 />
               </div>
               <div className="w-full">
                 <button
-                  type="button"
-                  onClick={handleSend}
+                  type="submit"
                   className="primary-button w-full"
                 >
-                  Send Message
+                  Prepare email draft
                 </button>
               </div>
 
@@ -163,10 +160,16 @@ const Contact = () => {
                   {errMsg}
                 </p>
               )}
-              {successMsg && (
-                <p role="status" className="rounded-xl border border-green-400/20 bg-green-400/5 py-3 text-center text-green-600 text-sm tracking-wide">
-                  {successMsg}
-                </p>
+              {draftHref && (
+                <div className="flex flex-col gap-3">
+                  <p role="status" className="text-sm leading-7 text-muted">
+                    Your draft is ready, but has not been sent. Open your email
+                    app below, then review and send the message there.
+                  </p>
+                  <a href={draftHref} className="secondary-button">
+                    Open email app
+                  </a>
+                </div>
               )}
             </form>
           </div>

@@ -1,9 +1,9 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { skillset } from "../../constants";
+import { skillCategories, skillset } from "../../constants";
 import { trackPointer } from "../../utils/spotlight";
 
-const SkillItem = ({ name, percentage, icon }) => (
+const SkillItem = ({ name, icon }) => (
   <li
     className="bento-card glass spotlight flex flex-col gap-4 !rounded-3xl p-5"
     onMouseMove={trackPointer}
@@ -12,18 +12,6 @@ const SkillItem = ({ name, percentage, icon }) => (
       {icon}
     </span>
     <p className="text-sm font-bold leading-5 text-ink">{name}</p>
-    <div className="mt-auto flex items-center gap-3">
-      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-line/10">
-        <motion.div
-          className="h-full rounded-full bg-gradient-to-r from-designColor to-cyan-400"
-          initial={{ width: 0 }}
-          whileInView={{ width: percentage }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, ease: "easeOut" }}
-        />
-      </div>
-      <span className="text-xs font-bold text-muted">{percentage}</span>
-    </div>
   </li>
 );
 
@@ -47,11 +35,24 @@ const Skills = () => {
         </p>
       </div>
 
-      <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
-        {skillset?.map((skill) => (
-          <SkillItem key={skill.name} {...skill} />
-        ))}
-      </ul>
+      {skillCategories.map(({ name, description, example }) => (
+        <section key={name} className="flex flex-col gap-4">
+          <div>
+            <h3 className="text-xl font-extrabold text-ink">{name}</h3>
+            <p className="mt-2 text-sm leading-7 text-muted">{description}</p>
+            {example && (
+              <p className="mt-2 text-sm leading-7 text-lightText">
+                <span className="font-bold">In practice: </span>{example}
+              </p>
+            )}
+          </div>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+            {skillset.filter((skill) => skill.category === name).map((skill) => (
+              <SkillItem key={skill.name} {...skill} />
+            ))}
+          </ul>
+        </section>
+      ))}
     </motion.div>
   );
 };

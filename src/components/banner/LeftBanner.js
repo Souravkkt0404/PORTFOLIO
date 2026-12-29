@@ -47,9 +47,10 @@ const LeftBanner = () => {
         />
       </h2>
       <p className="hero-description">
-        Senior Frontend-focused engineer with 5+ years of experience turning complex
-        ideas into polished, accessible web products. I care about the details,
-        the performance, and the people using what I build.
+        Frontend-focused engineer turning complex ideas into polished, accessible
+        web products. My development journey began in {PERSONAL_INFO.careerStart},
+        including my frontend internship. I care about the details, the
+        performance, and the people using what I build.
       </p>
       <div className="hero-actions">
         <Link

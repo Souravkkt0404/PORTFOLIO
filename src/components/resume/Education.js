@@ -1,10 +1,15 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { FiArrowUpRight, FiAward, FiFolder } from "react-icons/fi";
 import ResumeCard from "./ResumeCard";
 import Surana from "../../assets/images/surana.jpeg";
 import DIATM from "../../assets/images/DIATM.jpg";
 import DSSSV from "../../assets/images/DSSSV.jpg";
 import RRMHS from "../../assets/images/RRMHS.avif";
+import {
+  CERTIFICATES_FILES_URL,
+  EDUCATION_FILES_URL,
+} from "../../utils/constants";
 
 const educationData = [
   {
@@ -68,6 +73,61 @@ const Education = () => {
           />
         ))}
       </div>
+
+      <section aria-labelledby="education-resources-heading" className="font-titleFont">
+        <div className="mb-5 flex flex-col gap-3">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-designColor">
+            Supporting documents
+          </p>
+          <h3
+            id="education-resources-heading"
+            className="text-2xl md:text-3xl font-extrabold tracking-tight text-ink"
+          >
+            Education & certificates
+          </h3>
+          <p className="text-sm leading-7 text-muted">
+            Browse education records, certificates, and related files.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <a
+            href={EDUCATION_FILES_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bento-card glass flex items-center gap-4 rounded-3xl p-5"
+          >
+            <span className="bannerIcon shrink-0" aria-hidden="true">
+              <FiFolder />
+            </span>
+            <span className="flex-1">
+              <span className="block font-extrabold text-ink">Education documents</span>
+              <span className="mt-1 block text-sm leading-6 text-muted">
+                Supporting records and details for my education.
+              </span>
+            </span>
+            <FiArrowUpRight className="shrink-0 text-designColor" aria-hidden="true" />
+          </a>
+          <a
+            href={CERTIFICATES_FILES_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bento-card glass flex items-center gap-4 rounded-3xl p-5"
+          >
+            <span className="bannerIcon shrink-0" aria-hidden="true">
+              <FiAward />
+            </span>
+            <span className="flex-1">
+              <span className="block font-extrabold text-ink">
+                Certificates & related files
+              </span>
+              <span className="mt-1 block text-sm leading-6 text-muted">
+                Browse certificates and other supporting files.
+              </span>
+            </span>
+            <FiArrowUpRight className="shrink-0 text-designColor" aria-hidden="true" />
+          </a>
+        </div>
+      </section>
     </motion.div>
   );
 };

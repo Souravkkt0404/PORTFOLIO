@@ -2,54 +2,51 @@ import React from "react";
 import { motion } from "framer-motion";
 import Reveal from "../layouts/Reveal";
 import { trackPointer } from "../../utils/spotlight";
+import { PERSONAL_INFO } from "../../utils/constants";
 
 const experienceData = [
   {
     role: "Associate Technical Consultant",
     company: "Infosys",
-    period: "May,2025 - Present",
-    duration: "1 year",
+    period: "May 2025 - Present",
     location: "Kolkata,India",
     points: [
-      "Designed and developed ServiceNow applications using JavaScript and the Glide API.",
-      "Customized functionality through Business Rules, Client Scripts, UI Policies, and Script Includes.",
-      "Delivered scalable solutions that improved system performance and user experience.",
+      "Develop ServiceNow applications with JavaScript and the Glide API.",
+      "Customize platform behavior with Business Rules, Client Scripts, UI Policies, and Script Includes.",
+      "Build scalable solutions focused on system performance and user experience.",
     ],
   },
   {
     role: "Software Development Engineer - I",
     company: "HUDINI",
-    period: "Sept,2023 - Apr, 2025",
-    duration: "1 year 7 months",
+    period: "September 2023 - April 2025",
     location: "Bangalore,India",
     points: [
-      "Involved in and responsible for implementing user interfaces using React Js, ensuring they are visually appealing, responsive, and user-friendly.",
-      "Collaborate with designers and back-end developers to create a cohesive and efficient overall system.",
-      "Involve and assist junior developers, helping them grow their skills and understanding.",
+      "Built responsive, user-friendly interfaces with React.",
+      "Partnered with designers and backend developers to deliver cohesive product experiences.",
+      "Supported junior developers as they developed their skills.",
     ],
   },
   {
     role: "Software Developer",
     company: "Ennoventure Technology Pvt. Ltd.",
-    period: "Oct,2022 - Sept,2023",
-    duration: "1 year",
+    period: "October 2022 - September 2023",
     location: "Bangalore,India",
     points: [
-      "Responsible for setting up the backend system of the application.",
-      "Implementing UI changes using React JS on the Enovation Project.",
-      "Developing and fixing bugs in the React Micro site code.",
+      "Set up backend systems for the application.",
+      "Implemented React UI updates for the Enovation project.",
+      "Fixed bugs and maintained the React microsite.",
     ],
   },
   {
     role: "Front-End Developer-Intern",
     company: "Altorum Leren Pvt. Ltd.",
-    period: "Jan,2022 - Sept,2022",
-    duration: "9 months",
+    period: "January 2022 - September 2022",
     location: "Bangalore,India",
     points: [
-      "Collaborated with fellow team members to develop 2 new websites.",
-      "Assisted in constructing 100% self-contained, reusable, and testable modules and components for future utilization.",
-      "Ensured the technical feasibility of implementing 50+ UI/UX designs.",
+      "Collaborated with teammates to develop two websites.",
+      "Contributed to self-contained, reusable, and testable modules and components.",
+      "Validated the technical feasibility of 50+ UI/UX designs.",
       "Created custom directives and components.",
     ],
   },
@@ -63,7 +60,7 @@ const Experience = () => {
       className="py-5 font-titleFont"
     >
       <p className="text-sm font-bold tracking-[0.2em] text-designColor">
-        2023 - 2026
+        {PERSONAL_INFO.careerStart} - Present
       </p>
       <h2 className="mt-3 text-3xl md:text-4xl font-extrabold tracking-tight text-ink">
         Job Experience
@@ -86,7 +83,6 @@ const Experience = () => {
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <span className="tag">{job.period}</span>
-                    <span className="tag">{job.duration}</span>
                     <span className="tag">{job.location}</span>
                   </div>
                 </div>
