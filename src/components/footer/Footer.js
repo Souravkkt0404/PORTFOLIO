@@ -1,50 +1,76 @@
 import React from "react";
-import { logo } from "../../assets/index";
+import { animateScroll } from "react-scroll";
+import { FiArrowUp } from "react-icons/fi";
 import { footerSections, mediaLinks } from "../../constants";
 import { PERSONAL_INFO } from "../../utils/constants";
 
 const Footer = () => {
   return (
-    <div className="footer-area w-full py-10 lgl:pt-14 h-auto border-b-[1px] grid grid-cols-1 md:grid-cols-2 lgl:grid-cols-3 gap-8">
-      <div className="w-full h-full flex flex-col gap-6 items-center">
-        <img className="w-32" src={logo} alt={PERSONAL_INFO.name} />
-        <div className="flex gap-4">
-          {mediaLinks?.map((link) => (
-            <span key={link?.href} className="bannerIcon">
-              <a href={link?.href} target="_blank" rel="noopener noreferrer">
-                {link?.icon}
+    <footer className="w-full border-t border-line/10 pt-14 pb-8 font-titleFont">
+      <div className="grid grid-cols-1 md:grid-cols-2 lgl:grid-cols-3 gap-8">
+        <div className="flex flex-col items-start gap-5">
+          <p className="max-w-xs text-2xl font-extrabold leading-snug tracking-tight text-ink">
+            Let&apos;s build something{" "}
+            <span className="font-serifAccent gradient-text pr-1">great.</span>
+          </p>
+          <div className="flex gap-3">
+            {mediaLinks?.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bannerIcon"
+                aria-label={link.title}
+              >
+                {link.icon}
               </a>
-            </span>
-          ))}
+            ))}
+          </div>
         </div>
+
+        {footerSections?.map((section) => (
+          <div key={section.title}>
+            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-designColor">
+              {section.title}
+            </h3>
+            <ul className="mt-5 flex flex-col gap-3">
+              {section.links?.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-semibold text-muted transition-colors hover:text-ink"
+                  >
+                    {link.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
 
-      {footerSections?.map((section, index) => (
-        <div key={index} className="w-full h-full">
-          <h3 className="text-xl uppercase text-designColor tracking-wider">
-            {section?.title}
-          </h3>
-          <ul className="flex flex-col gap-4 font-titleFont font-medium py-6 overflow-hidden">
-            {section?.links?.map((link, linkIndex) => (
-              <li key={linkIndex}>
-                <a
-                  href={link?.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer"
-                >
-                  {link?.title}
-                  <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-                </a>
-              </li>
-            ))}
-            <p className="md:col-span-2 lgl:col-span-3 pt-5 text-xs text-gray-500">
-              © {new Date().getFullYear()} {PERSONAL_INFO.name}. Designed and built with care.
-            </p>
-          </ul>
-        </div>
-      ))}
-    </div>
+      <p className="footer-wordmark mt-12" aria-hidden="true">
+        {PERSONAL_INFO.name.split(" ")[0]}
+      </p>
+
+      <div className="flex items-center justify-between gap-4 border-t border-line/10 pt-6">
+        <p className="text-xs text-muted">
+          © {new Date().getFullYear()} {PERSONAL_INFO.name}. Designed and built
+          with care.
+        </p>
+        <button
+          type="button"
+          className="icon-button"
+          onClick={() => animateScroll.scrollToTop({ duration: 500, smooth: true })}
+          aria-label="Back to top"
+        >
+          <FiArrowUp />
+        </button>
+      </div>
+    </footer>
   );
 };
 

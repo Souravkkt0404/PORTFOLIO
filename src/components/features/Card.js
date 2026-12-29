@@ -1,27 +1,58 @@
 import React from "react";
-import { FiArrowUpRight } from "react-icons/fi";
+import Reveal from "../layouts/Reveal";
+import { PERSONAL_INFO } from "../../utils/constants";
+import { trackPointer } from "../../utils/spotlight";
 
-const Card = ({ item: { title, des, icon } }) => {
+const CodeWindow = () => (
+  <div
+    className="mt-8 overflow-hidden rounded-2xl border border-line/10 bg-line/[0.04]"
+    aria-hidden="true"
+  >
+    <div className="flex gap-1.5 border-b border-line/10 px-4 py-3">
+      <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
+      <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/80" />
+      <span className="h-2.5 w-2.5 rounded-full bg-green-400/80" />
+    </div>
+    <pre className="overflow-x-auto p-4 font-mono text-xs leading-6 text-muted">
+      <span className="text-designColor">const</span> developer = {"{\n"}
+      {"  "}name: <span className="text-ink">"{PERSONAL_INFO.name}"</span>,{"\n"}
+      {"  "}focus: <span className="text-ink">"{PERSONAL_INFO.specialty}"</span>,
+      {"\n"}
+      {"  "}stack: [<span className="text-ink">"React"</span>,{" "}
+      <span className="text-ink">"TypeScript"</span>],{"\n"}
+      {"};"}
+    </pre>
+  </div>
+);
+
+const Card = ({
+  item: { title, des, icon },
+  className = "",
+  delay,
+  showCode,
+}) => {
   return (
-    <article className="feature-card w-full p-7 md:p-8 flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1">
-      <div>
-        <div className="flex items-start justify-between">
-          <div className="feature-card-icon text-4xl">
-            {icon ? (
-              <span>{icon}</span>
-            ) : (
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-designColor/20 bg-designColor/10 text-sm font-bold">01</span>
-            )}
-          </div>
-          <FiArrowUpRight className="text-xl text-gray-600 transition-colors group-hover:text-designColor" />
+    <Reveal className={className} delay={delay}>
+      <article
+        className="bento-card glass spotlight flex h-full min-h-[240px] w-full flex-col p-7"
+        onMouseMove={trackPointer}
+      >
+        <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-designColor/25 bg-designColor/10 text-2xl text-designColor">
+          {icon}
+        </span>
+        <div className="mt-auto pt-8">
+          <h2
+            className={`font-titleFont font-extrabold tracking-tight text-ink ${
+              showCode ? "text-3xl" : "text-xl"
+            }`}
+          >
+            {title}
+          </h2>
+          <p className="mt-3 text-sm leading-7 text-muted">{des}</p>
         </div>
-        <h2 className="mt-8 text-xl md:text-2xl font-titleFont font-bold text-gray-100">
-          {title}
-        </h2>
-        <p className="mt-3 text-sm leading-7 text-gray-400">{des}</p>
-      </div>
-      <span className="mt-7 h-px w-12 bg-gradient-to-r from-designColor to-blue-400 transition-all group-hover:w-20" />
-    </article>
+        {showCode && <CodeWindow />}
+      </article>
+    </Reveal>
   );
 };
 

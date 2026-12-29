@@ -1,82 +1,52 @@
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 import Title from "../layouts/Title";
 import Education from "./Education";
 import Skills from "./Skills";
-import Achievement from "./Achievement";
 import Experience from "./Experience";
 
+const tabs = [
+  { id: "skills", label: "Professional Skills", Panel: Skills },
+  { id: "experience", label: "Experience", Panel: Experience },
+  { id: "education", label: "Education", Panel: Education },
+];
+
 const Resume = () => {
-  const [experienceData, setExperienceData] = useState(false);
-  const [educationData, setEducationData] = useState(false);
-  const [skillData, setSkillData] = useState(true);
-  const [achievementData, setAchievementData] = useState(false);
+  const [activeTab, setActiveTab] = useState(tabs[0].id);
+  const { Panel } = tabs.find((tab) => tab.id === activeTab);
+
   return (
-    <section
-      id="resume"
-      className="section-wrap section-rule w-full border-b"
-    >
+    <section id="resume" className="section-wrap w-full">
       <Title title="THE JOURNEY SO FAR" des="Experience & education" />
       <p className="section-copy -mt-8 mb-10 max-w-2xl">
         A snapshot of the teams, technologies, and learning that have shaped
         my work.
       </p>
-      <div>
-        <ul className="resume-tabs w-full grid grid-cols-1 sm:grid-cols-3" role="tablist" aria-label="Resume sections">
-          <li>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={skillData}
-              onClick={() => {
-                setEducationData(false);
-                setSkillData(true);
-                setExperienceData(false);
-                setAchievementData(false);
-              }}
-              className={`resumeLi ${skillData ? "resume-tab-active" : ""}`}
-            >
-              Professional Skills
-            </button>
-          </li>
-          <li>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={experienceData}
-              onClick={() => {
-                setEducationData(false);
-                setSkillData(false);
-                setExperienceData(true);
-                setAchievementData(false);
-              }}
-              className={`resumeLi ${experienceData ? "resume-tab-active" : ""}`}
-            >
-              Experience
-            </button>
-          </li>
-          <li>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={educationData}
-              onClick={() => {
-                setEducationData(true);
-                setSkillData(false);
-                setExperienceData(false);
-                setAchievementData(false);
-              }}
-              className={`resumeLi ${educationData ? "resume-tab-active" : ""}`}
-            >
-              Education
-            </button>
-          </li>
-        </ul>
+      <div
+        className="resume-tabs glass grid grid-cols-1 mdl:inline-grid mdl:grid-cols-3 w-full mdl:w-auto"
+        role="tablist"
+        aria-label="Resume sections"
+      >
+        {tabs.map(({ id, label }) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            id={`tab-${id}`}
+            aria-selected={activeTab === id}
+            aria-controls="resume-panel"
+            onClick={() => setActiveTab(id)}
+            className="resume-tab"
+          >
+            {activeTab === id && (
+              <motion.span layoutId="resume-pill" className="resume-tab-pill" />
+            )}
+            <span className="relative">{label}</span>
+          </button>
+        ))}
       </div>
-      <div role="tabpanel">
-        {skillData && <Skills />}
-        {experienceData && <Experience />}
-        {educationData && <Education />}
-        {achievementData && <Achievement />}
+      <div role="tabpanel" id="resume-panel" aria-labelledby={`tab-${activeTab}`}>
+        <Panel />
       </div>
     </section>
   );

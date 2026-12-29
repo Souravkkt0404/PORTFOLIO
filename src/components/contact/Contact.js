@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { toast } from "react-toastify";
 import Title from "../layouts/Title";
 import ContactLeft from "./ContactLeft";
+import { trackPointer } from "../../utils/spotlight";
 
 const Contact = () => {
   const [username, setUsername] = useState("");
@@ -53,23 +54,23 @@ const Contact = () => {
   };
 
   return (
-    <section
-      id="contact"
-      className="section-wrap section-rule w-full border-b"
-    >
+    <section id="contact" className="section-wrap w-full">
       <Title title="HAVE A PROJECT IN MIND?" des="Let&apos;s make it happen." />
       <p className="section-copy -mt-8 mb-10 max-w-2xl">
         Have a role, collaboration, or interesting challenge in mind? I&apos;d
         love to hear from you.
       </p>
       <div className="w-full">
-        <div className="w-full h-auto flex flex-col lgl:flex-row justify-between">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]">
           <ContactLeft />
-          <div className="contact-panel w-full lgl:w-[60%] h-full py-8 flex flex-col gap-8 p-4 md:p-8">
-            <form className="w-full flex flex-col gap-5">
-              <div className="w-full flex flex-col lgl:flex-row gap-10">
+          <div
+            className="contact-panel glass spotlight p-5 md:p-8"
+            onMouseMove={trackPointer}
+          >
+            <form className="relative z-10 w-full flex flex-col gap-5">
+              <div className="w-full flex flex-col lgl:flex-row gap-5">
                 <div className="w-full lgl:w-1/2 flex flex-col gap-4">
-                  <label htmlFor="contact-name" className="text-xs text-gray-400 uppercase tracking-[0.14em]">
+                  <label htmlFor="contact-name" className="text-xs text-muted uppercase tracking-[0.14em]">
                     Your name
                   </label>
                   <input
@@ -85,7 +86,7 @@ const Contact = () => {
                   />
                 </div>
                 <div className="w-full lgl:w-1/2 flex flex-col gap-4">
-                  <label htmlFor="contact-phone" className="text-xs text-gray-400 uppercase tracking-[0.14em]">
+                  <label htmlFor="contact-phone" className="text-xs text-muted uppercase tracking-[0.14em]">
                     Phone Number
                   </label>
                   <input
@@ -102,7 +103,7 @@ const Contact = () => {
                 </div>
               </div>
               <div className="flex flex-col gap-4">
-                <label htmlFor="contact-email" className="text-xs text-gray-400 uppercase tracking-[0.14em]">
+                <label htmlFor="contact-email" className="text-xs text-muted uppercase tracking-[0.14em]">
                   Email
                 </label>
                 <input
@@ -118,7 +119,7 @@ const Contact = () => {
                 />
               </div>
               <div className="flex flex-col gap-4">
-                <label htmlFor="contact-subject" className="text-xs text-gray-400 uppercase tracking-[0.14em]">
+                <label htmlFor="contact-subject" className="text-xs text-muted uppercase tracking-[0.14em]">
                   Subject
                 </label>
                 <input
@@ -133,7 +134,7 @@ const Contact = () => {
                 />
               </div>
               <div className="flex flex-col gap-4">
-                <label htmlFor="contact-message" className="text-xs text-gray-400 uppercase tracking-[0.14em]">
+                <label htmlFor="contact-message" className="text-xs text-muted uppercase tracking-[0.14em]">
                   Message
                 </label>
                 <textarea
@@ -158,12 +159,12 @@ const Contact = () => {
               </div>
 
               {errMsg && (
-                <p role="alert" className="rounded-xl border border-red-400/20 bg-red-400/5 py-3 text-center text-red-300 text-sm tracking-wide">
+                <p role="alert" className="rounded-xl border border-red-400/20 bg-red-400/5 py-3 text-center text-red-500 text-sm tracking-wide">
                   {errMsg}
                 </p>
               )}
               {successMsg && (
-                <p role="status" className="rounded-xl border border-green-400/20 bg-green-400/5 py-3 text-center text-green-300 text-sm tracking-wide">
+                <p role="status" className="rounded-xl border border-green-400/20 bg-green-400/5 py-3 text-center text-green-600 text-sm tracking-wide">
                   {successMsg}
                 </p>
               )}

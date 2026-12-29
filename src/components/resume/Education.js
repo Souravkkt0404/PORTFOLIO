@@ -48,12 +48,14 @@ const Education = () => {
       animate={{ opacity: 1, transition: { duration: 0.5 } }}
       className="w-full flex flex-col gap-10"
     >
-      <div className="py-6 lgl:py-12 font-titleFont flex flex-col gap-4">
-        <p className="text-sm text-designColor tracking-[4px]">2007 - 2021</p>
-        <h2 className="text-3xl md:text-4xl font-bold">Educational Qualification</h2>
+      <div className="pt-5 font-titleFont flex flex-col gap-3">
+        <p className="text-sm font-bold tracking-[0.2em] text-designColor">2007 - 2021</p>
+        <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-ink">
+          Educational Qualification
+        </h2>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch font-titleFont">
         {educationData.map((item, index) => (
           <ResumeCard
             key={index}

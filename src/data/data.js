@@ -1,7 +1,8 @@
 import { AiFillAppstore } from "react-icons/ai";
-import { FaBrain, FaYoutube } from "react-icons/fa";
+import { FaBrain } from "react-icons/fa";
 import { CgWebsite } from "react-icons/cg";
 import { MdAnalytics } from "react-icons/md";
+import { FiCheckCircle, FiUsers } from "react-icons/fi";
 
 // Features Data
 export const featuresData = [
@@ -31,13 +32,13 @@ export const featuresData = [
   },
   {
     id: 5,
-    icon: <FaYoutube />,
+    icon: <FiCheckCircle />,
     title: "Quality & delivery",
     des: "Practical testing, debugging, and iteration to ship dependable user experiences.",
   },
   {
     id: 6,
-    icon: <AiFillAppstore />,
+    icon: <FiUsers />,
     title: "Collaborative development",
     des: "Work closely with designers, backend engineers, and teammates to deliver cohesive products.",
   },

@@ -10,6 +10,15 @@
   <link rel="apple-touch-icon" href="%PUBLIC_URL%/profilePhoto.png" />
   <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
   <title>Sourav Chatterjee — Frontend Engineer</title>
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    try {
+      if (localStorage.getItem("theme") === "light") {
+        document.documentElement.dataset.theme = "light";
+        document.querySelector('meta[name="theme-color"]').content = "#f5f4fa";
+      }
+    } catch (e) {}
+  </script>
 </head>
 
 <body>

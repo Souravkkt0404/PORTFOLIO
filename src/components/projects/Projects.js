@@ -13,10 +13,7 @@ import ProjectsCard from "./ProjectsCard";
 
 const Projects = () => {
   return (
-    <section
-      id="projects"
-      className="section-wrap section-rule w-full border-b"
-    >
+    <section id="projects" className="section-wrap w-full">
       <Title title="WORK & COLLABORATIONS" des="Selected projects" />
       <p className="section-copy -mt-8 mb-10 max-w-2xl">
         Client work and personal builds, each designed to solve a real need.

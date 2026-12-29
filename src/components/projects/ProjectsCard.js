@@ -1,54 +1,55 @@
 import React from "react";
 import { FaArrowRight } from "react-icons/fa";
+import Reveal from "../layouts/Reveal";
+import { trackPointer } from "../../utils/spotlight";
 
 const ProjectsCard = ({ title, des, src, websiteLink, category, featured = false }) => {
   return (
-    <article
-      className={`project-card w-full h-full p-4 md:p-5 flex flex-col group ${
-        featured ? "project-card-featured" : ""
-      }`}
-    >
-      <div className="project-media w-full overflow-hidden rounded-xl bg-black/30">
-        {src ? (
-          <img
-            className="project-image w-full object-cover group-hover:scale-[1.03] duration-300"
-            src={src}
-            alt={`${title} project preview`}
-          />
-        ) : (
-          <div className="project-image project-preview-placeholder">
-            <span className="project-preview-label">{category || "Web project"}</span>
-            <span className="project-preview-title">{title}</span>
-            {featured && (
-              <span className="project-preview-location">Asansol · West Bengal</span>
-            )}
-          </div>
-        )}
-      </div>
-      <div className="project-content w-full mt-5 flex flex-1 flex-col items-start gap-3">
-        <div className="project-heading">
-          <div>
-            <h3 className="text-lg font-titleFont font-bold text-gray-100">
-              {title}
-            </h3>
-            {category && (
-              <span className="mt-2 inline-flex rounded-full border border-designColor/25 bg-designColor/10 px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-designColor">
-                {category}
-              </span>
-            )}
-          </div>
+    <Reveal className={featured ? "col-span-full" : ""}>
+      <article
+        className={`project-card glass spotlight w-full h-full p-3 flex flex-col ${
+          featured ? "project-card-featured" : ""
+        }`}
+        onMouseMove={trackPointer}
+      >
+        <div className="w-full overflow-hidden rounded-[1.25rem] bg-line/5">
+          {src ? (
+            <img
+              className="project-image"
+              src={src}
+              alt={`${title} project preview`}
+              loading="lazy"
+            />
+          ) : (
+            <div className="project-image project-preview-placeholder">{title}</div>
+          )}
         </div>
-        <p className="text-sm leading-7 text-gray-400">{des}</p>
-        <a
-          href={websiteLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="project-link mt-auto pt-2"
+        <div
+          className={`flex flex-1 flex-col items-start gap-3 ${
+            featured ? "justify-center p-5 lg:p-8" : "p-4"
+          }`}
         >
-          View live project <FaArrowRight aria-hidden="true" />
-        </a>
-      </div>
-    </article>
+          {category && <span className="eyebrow">{category}</span>}
+          <h3
+            className={`font-titleFont font-extrabold tracking-tight text-ink ${
+              featured ? "text-3xl md:text-4xl" : "text-xl"
+            }`}
+          >
+            {title}
+          </h3>
+          <p className="text-sm leading-7 text-muted">{des}</p>
+          <a
+            href={websiteLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="project-link mt-auto pt-2"
+            aria-label={`View live project: ${title}`}
+          >
+            View live project <FaArrowRight aria-hidden="true" />
+          </a>
+        </div>
+      </article>
+    </Reveal>
   );
 };
 

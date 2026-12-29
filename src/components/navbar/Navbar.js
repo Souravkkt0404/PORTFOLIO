@@ -1,13 +1,19 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-scroll";
+import { motion, useScroll } from "framer-motion";
 import { FiMenu } from "react-icons/fi";
 import { MdClose } from "react-icons/md";
 import { logo } from "../../assets/";
 import { mediaLinks, navLinksData } from "../../constants";
 import { PERSONAL_INFO } from "../../utils/constants";
+import ThemeToggle from "./ThemeToggle";
+
+const scrollProps = { smooth: true, offset: -80, duration: 500 };
 
 const Navbar = () => {
   const [showMenu, setShowMenu] = useState(false);
+  const [activeLink, setActiveLink] = useState("home");
+  const { scrollYProgress } = useScroll();
 
   useEffect(() => {
     if (showMenu) {
@@ -21,107 +27,106 @@ const Navbar = () => {
   }, [showMenu]);
 
   return (
-    <div className="navbar w-full sticky top-0 z-50 mx-auto flex justify-between items-center font-titleFont">
-      <a href="#home" aria-label={`${PERSONAL_INFO.name} home`}>
-        <img
-          className="navbar-logo"
-          src={logo}
-          alt={PERSONAL_INFO.name}
-        />
-      </a>
-      <div className="flex items-center gap-7">
-        <ul className="hidden mdl:inline-flex items-center gap-6 lg:gap-8">
+    <header className="font-titleFont">
+      <motion.div
+        className="scroll-progress"
+        style={{ scaleX: scrollYProgress }}
+        aria-hidden="true"
+      />
+      <nav className="navbar glass" aria-label="Main">
+        <a
+          href="#home"
+          className="flex items-center gap-3"
+          aria-label={`${PERSONAL_INFO.name} home`}
+        >
+          <img className="navbar-avatar" src={logo} alt={PERSONAL_INFO.name} />
+          <span className="hidden lg:block text-sm font-extrabold tracking-tight text-ink">
+            {PERSONAL_INFO.name.split(" ")[0]}
+          </span>
+        </a>
+        <ul className="hidden mdl:flex items-center">
           {navLinksData?.map(({ _id, title, link }) => (
-            <li
-              className="nav-link cursor-pointer"
-              key={_id}
-            >
+            <li key={_id}>
               <Link
-                activeClass="active"
+                {...scrollProps}
+                href={`#${link}`}
                 to={link}
                 spy={true}
-                smooth={true}
-                offset={-70}
-                duration={500}
+                activeClass="active"
+                onSetActive={() => setActiveLink(link)}
+                className="nav-link"
               >
-                {title}
+                {activeLink === link && (
+                  <motion.span layoutId="nav-pill" className="nav-pill" />
+                )}
+                <span className="relative">{title}</span>
               </Link>
             </li>
           ))}
         </ul>
-        <Link
-          to="contact"
-          smooth={true}
-          offset={-70}
-          duration={500}
-          className="primary-button hidden mdl:inline-flex min-h-10 px-4 py-2 text-xs cursor-pointer"
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <Link
+            {...scrollProps}
+            href="#contact"
+            to="contact"
+            className="primary-button !hidden mdl:!inline-flex !min-h-[40px] !px-4 !py-2 !text-xs cursor-pointer"
+          >
+            Let&apos;s talk
+          </Link>
+          <button
+            type="button"
+            onClick={() => setShowMenu(!showMenu)}
+            className="icon-button text-xl mdl:!hidden"
+            aria-label={showMenu ? "Close menu" : "Open menu"}
+            aria-expanded={showMenu}
+          >
+            {showMenu ? <MdClose /> : <FiMenu />}
+          </button>
+        </div>
+      </nav>
+
+      {showMenu && (
+        <motion.div
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mobile-menu glass p-6 mdl:hidden"
         >
-          Let&apos;s talk
-        </Link>
-        <button
-          onClick={() => setShowMenu(!showMenu)}
-          className="mobile-menu text-xl mdl:hidden w-10 h-10 inline-flex items-center justify-center rounded-xl text-designColor cursor-pointer"
-          aria-label={showMenu ? "Close menu" : "Open menu"}
-          aria-expanded={showMenu}
-        >
-          {showMenu ? <MdClose /> : <FiMenu />}
-        </button>
-        {showMenu && (
-          <div className="mobile-menu w-[min(86vw,360px)] h-screen fixed top-0 left-0 p-6 overflow-y-auto shadow-2xl">
-            <div className="flex flex-col gap-8 py-2 relative">
-              <img className="navbar-logo" src={logo} alt={PERSONAL_INFO.name} />
-              <ul className="flex flex-col gap-4">
-                {navLinksData?.map((item) => (
-                  <li
-                    key={item._id}
-                    className="text-base font-normal text-gray-400 tracking-wide cursor-pointer hover:text-designColor duration-300"
-                  >
-                    <Link
-                      onClick={() => setShowMenu(false)}
-                      activeClass="active"
-                      to={item.link}
-                      spy={true}
-                      smooth={true}
-                      offset={-70}
-                      duration={500}
-                      className="nav-link"
-                    >
-                      {item.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <div className="flex flex-col gap-4">
-                <h2 className="text-base uppercase font-titleFont mb-4">
-                  Find me online
-                </h2>
-                <div className="flex gap-4">
-                  {mediaLinks?.map(({ href, icon, title, id }) => (
-                    <span key={id} className="bannerIcon">
-                      <a
-                        href={href}
-                        title={title}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {icon}
-                      </a>
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <button
-                onClick={() => setShowMenu(false)}
-                className="absolute top-0 right-0 text-gray-400 hover:text-designColor duration-300 text-2xl cursor-pointer"
-                aria-label="Close menu"
+          <ul className="flex flex-col gap-1">
+            {navLinksData?.map((item) => (
+              <li key={item._id}>
+                <Link
+                  {...scrollProps}
+                  onClick={() => setShowMenu(false)}
+                  href={`#${item.link}`}
+                  to={item.link}
+                  spy={true}
+                  activeClass="active"
+                  className="nav-link !text-2xl !font-extrabold"
+                >
+                  {item.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 flex gap-3 border-t border-line/10 pt-6">
+            {mediaLinks?.map(({ href, icon, title, id }) => (
+              <a
+                key={id || title}
+                href={href}
+                title={title}
+                aria-label={title}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bannerIcon"
               >
-                <MdClose />
-              </button>
-            </div>
+                {icon}
+              </a>
+            ))}
           </div>
-        )}
-      </div>
-    </div>
+        </motion.div>
+      )}
+    </header>
   );
 };
 
