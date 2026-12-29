@@ -543,6 +543,8 @@ body {
 
 .marquee {
   display: flex;
+  width: 100%;
+  min-width: 0;
   overflow: hidden;
   padding: 1.4rem 0;
   border-top: 1px solid rgb(var(--line) / 0.08);
@@ -554,13 +556,11 @@ body {
 .marquee-track {
   display: flex;
   flex-shrink: 0;
+  width: max-content;
+  min-width: 100%;
   gap: 3rem;
   padding-right: 3rem;
   animation: marquee 36s linear infinite;
-}
-
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
 }
 
 /* ---------- Cards ---------- */
@@ -833,10 +833,18 @@ body {
     transition-duration: 0.01ms !important;
   }
 
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
   .marquee-track {
-    flex-shrink: 1;
+    width: 100%;
+    min-width: 0;
     flex-wrap: wrap;
     justify-content: center;
+    gap: 1rem 2rem;
+    padding-right: 0;
   }
 
   .marquee-track[aria-hidden="true"] {
